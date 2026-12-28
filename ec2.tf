@@ -1,11 +1,11 @@
 resource "aws_instance" "this" {
-  ami           = "ami-032e9b26bf92f71cf"
-  instance_type = "t3.micro"
+  ami           = local.instance_ami
+  instance_type = var.instance_type
 }
 
 resource "aws_instance" "import" {
   ami           = "ami-032e9b26bf92f71cf"
-  instance_type = "t3.micro"
+  instance_type = var.instance_type
    tags = {
     Name = "terraform-import"
   }
